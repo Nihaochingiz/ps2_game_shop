@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:latest
+    container_name: ps2_db
+    environment:
+      POSTGRES_USER: ps2_user
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: ps2_games_db
+    ports:
+      - "5433:5432"  # Измененный порт
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+  php:
+    build: .  
+    container_name: ps2_php
+    ports:
+      - "8001:80"  # Измененный порт
+    volumes:
+      - ./src:/var/www/html 
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
