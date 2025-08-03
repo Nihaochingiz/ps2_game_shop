@@ -1,47 +1,91 @@
+:root {
+    --ps2-blue: #0038a8;
+    --ps2-dark: #000033;
+    --ps2-light: #4d79ff;
+    --ps2-accent: #ff6600;
+    --ps2-text: #e6e6e6;
+    --ps2-card-bg: rgba(0, 20, 60, 0.7);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Arial', sans-serif;
 }
 
 body {
-    background-color: #f5f5f5;
-    color: #333;
+    background: linear-gradient(135deg, var(--ps2-dark), var(--ps2-blue));
+    color: var(--ps2-text);
+    min-height: 100vh;
+    background-attachment: fixed;
+    line-height: 1.6;
 }
 
 header {
-    background-color: #003366;
-    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--ps2-accent);
     padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    background: linear-gradient(to right, var(--ps2-light), var(--ps2-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
 }
 
 nav ul {
     display: flex;
     list-style: none;
+    gap: 1rem;
 }
 
 nav ul li a {
-    color: white;
+    color: var(--ps2-text);
     text-decoration: none;
     padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+    font-weight: bold;
 }
 
 nav ul li a:hover {
-    background-color: #004080;
+    background: var(--ps2-accent);
+    color: white;
 }
 
 .cart {
-    background-color: #ff6600;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
+    background: var(--ps2-accent);
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
     cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.3s;
+}
+
+.cart:hover {
+    transform: scale(1.05);
 }
 
 .container {
@@ -50,68 +94,213 @@ nav ul li a:hover {
     padding: 0 1rem;
 }
 
-h1 {
-    margin-bottom: 2rem;
+.page-title {
     text-align: center;
+    margin: 2rem 0;
+    font-size: 2.5rem;
+    background: linear-gradient(to right, var(--ps2-light), white);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 10px rgba(0, 56, 168, 0.5);
+    position: relative;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.page-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: var(--ps2-accent);
+    margin: 0.5rem auto;
+    border-radius: 2px;
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.filters select, .filters button {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: none;
+    background: var(--ps2-card-bg);
+    color: white;
+    cursor: pointer;
+}
+
+.filters button {
+    background: var(--ps2-accent);
+    font-weight: bold;
 }
 
 .games-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 2rem;
+    padding: 1rem 0;
 }
 
 .game-card {
-    background: white;
+    background: var(--ps2-card-bg);
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    transition: transform 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s;
+    border: 1px solid rgba(77, 121, 255, 0.2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 .game-card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border-color: var(--ps2-accent);
 }
 
-.game-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
+.game-rating {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.rating-stars {
+    --percent: calc(var(--rating) / 100 * 100%);
+    display: inline-block;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.rating-stars::before {
+    content: '★★★★★';
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #fc0 var(--percent), #777 var(--percent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.game-info {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .game-card h3 {
-    padding: 0.5rem 1rem;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
 }
 
-.game-card p {
-    padding: 0 1rem 0.5rem;
-    color: #666;
+.game-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #aaaaaa;
+}
+
+.game-year {
+    color: var(--ps2-light);
+}
+
+.game-genre {
+    color: var(--ps2-accent);
+}
+
+.game-description {
+    margin-bottom: 1rem;
+    color: #cccccc;
+    font-size: 0.9rem;
+    flex-grow: 1;
+}
+
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
 }
 
 .price {
+    font-size: 1.3rem;
     font-weight: bold;
-    color: #003366 !important;
-    font-size: 1.2rem;
+    color: white;
+}
+
+.price::before {
+    content: '$';
+    color: var(--ps2-accent);
 }
 
 .add-to-cart {
-    display: block;
-    width: 100%;
-    padding: 0.5rem;
-    background: #003366;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(to right, var(--ps2-blue), var(--ps2-accent));
     color: white;
     border: none;
+    border-radius: 4px;
     cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
 }
 
 .add-to-cart:hover {
-    background: #004080;
+    background: linear-gradient(to right, var(--ps2-accent), var(--ps2-blue));
+    transform: scale(1.05);
 }
 
 footer {
-    background-color: #003366;
-    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
     text-align: center;
-    padding: 1rem;
-    margin-top: 2rem;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(77, 121, 255, 0.2);
+}
+
+/* Анимации */
+@keyframes ps2Glow {
+    0% { box-shadow: 0 0 5px var(--ps2-blue); }
+    50% { box-shadow: 0 0 20px var(--ps2-light); }
+    100% { box-shadow: 0 0 5px var(--ps2-blue); }
+}
+
+.game-card:hover {
+    animation: ps2Glow 2s infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .games-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }
